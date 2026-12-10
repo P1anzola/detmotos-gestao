@@ -1,12 +1,14 @@
-# DETMOTOS — protótipo GitHub Pages
+# DETMOTOS — protótipo com seleção de documentos
 
-Este é um protótipo visual inicial da gestão DETMOTOS, com painel e áreas de estoque, vendas, financeiro, fornecedores e relatórios.
+## Atualização
+A aba Financeiro agora apresenta seletores de arquivos para notas fiscais (XML, PDF e imagens) e boletos (PDF e imagens). A tela mostra os nomes dos arquivos escolhidos.
 
-## Publicar no GitHub Pages
-1. Extraia o ZIP.
-2. No repositório `P1anzola/detmotos-gestao`, entre em **Add file > Upload files**.
-3. Envie `index.html` e `README.md` para a raiz do repositório e faça **Commit changes**.
-4. Em **Settings > Pages**, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)` e salve.
+## Atualizar no GitHub
+1. Abra o repositório `P1anzola/detmotos-gestao`.
+2. Abra o arquivo `index.html`.
+3. Use o ícone de lápis para editar, ou escolha **Add file > Upload files**.
+4. Envie o novo `index.html` e confirme **Commit changes**. Se o GitHub perguntar, confirme substituir o arquivo existente.
+5. Aguarde a publicação do GitHub Pages e atualize o site.
 
-## Limitações importantes
-Esta versão é somente uma demonstração de interface. Ela não salva cadastros, não tem login real, banco de dados, leitura de notas/boletos nem controle de permissões. Não coloque dados reais, documentos fiscais, senhas ou informações financeiras nela. Essas funções exigem uma estrutura segura de backend, autenticação e banco de dados.
+## Limitação desta versão
+Os seletores apenas permitem escolher arquivos no navegador e mostrar seus nomes. Eles não enviam documentos, não fazem OCR/leitura de XML ou PDF e não gravam lançamentos. Para isso será necessário implementar backend, banco de dados, autenticação e armazenamento seguro. Não use documentos reais nesta versão pública.
