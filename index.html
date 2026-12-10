@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DETMOTOS | Gestão</title>
+<style>
+:root{--bg:#101114;--panel:#1a1c21;--panel2:#22252b;--red:#e53935;--text:#f4f4f5;--muted:#a4a7ae;--line:#30343b;--green:#42c58a;--yellow:#f2bd4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line);background:#151619;position:sticky;top:0;z-index:2}
+.brand{font-size:23px;font-weight:900;letter-spacing:1px}.brand span{color:var(--red)}.sub{color:var(--muted);font-size:12px;margin-top:4px}
+main{max-width:1200px;margin:auto;padding:24px}.welcome{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:22px}
+h1{font-size:25px;margin:0 0 6px}.muted{color:var(--muted)}.date{color:var(--muted);font-size:13px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+nav button,.action{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:8px;cursor:pointer}
+nav button.active,.action.primary{background:var(--red);border-color:var(--red);color:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px}
+.kicker{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}.number{font-size:26px;font-weight:800;margin:10px 0 5px}.hint{font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:15px}
+h2{font-size:17px;margin:0 0 14px}.alert{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.alert:last-child{border:0}
+.dot{width:9px;height:9px;border-radius:50%;margin-top:5px;flex:none}.danger{background:var(--red)}.warn{background:var(--yellow)}.good{background:var(--green)}
+.alert strong{display:block;margin-bottom:4px}.alert small{color:var(--muted)}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick button{padding:14px;text-align:left;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);cursor:pointer}.quick button:hover{border-color:var(--red)}
+.section{display:none}.section.active{display:block}.notice{background:#2a2115;border:1px solid #6b5122;color:#f7d995;padding:12px;border-radius:9px;margin-top:16px;font-size:13px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+input,select{background:#111318;color:white;border:1px solid var(--line);padding:10px;border-radius:7px;width:100%;margin:5px 0 12px}
+label{font-size:12px;color:var(--muted)}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.footer{color:var(--muted);font-size:11px;text-align:center;padding:28px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column}}
+@media(max-width:460px){main{padding:15px}.grid{grid-template-columns:1fr 1fr}.number{font-size:21px}.brand{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">DET<span>MOTOS</span></div><div class="sub">VALE DO AÇO • PAINEL DE GESTÃO</div></div><div class="muted">Protótipo inicial</div></header>
+<main>
+<div class="welcome"><div><h1>Painel de controle</h1><div class="muted">Visão geral da operação e da saúde financeira.</div></div><div class="date" id="today"></div></div>
+<nav>
+<button class="active" data-tab="inicio">Visão geral</button><button data-tab="estoque">Estoque</button><button data-tab="vendas">Vendas</button><button data-tab="financeiro">Financeiro</button><button data-tab="fornecedores">Fornecedores</button><button data-tab="relatorios">Relatórios</button>
+</nav>
+<section id="inicio" class="section active">
+<div class="grid">
+<div class="card"><div class="kicker">Vendas do mês</div><div class="number">R$ 0,00</div><div class="hint">Total registrado no sistema</div></div>
+<div class="card"><div class="kicker">Contas a pagar</div><div class="number">R$ 0,00</div><div class="hint">Em aberto</div></div>
+<div class="card"><div class="kicker">Contas a receber</div><div class="number">R$ 0,00</div><div class="hint">Valores pendentes</div></div>
+<div class="card"><div class="kicker">Valor do estoque</div><div class="number">R$ 0,00</div><div class="hint">Calculado pelo custo cadastrado</div></div>
+</div>
+<div class="layout">
+<div class="card"><h2>Alertas de saúde financeira</h2>
+<div class="alert"><span class="dot danger"></span><div><strong>Contas vencidas</strong><small>O sistema destacará boletos e compromissos que passaram do vencimento.</small></div></div>
+<div class="alert"><span class="dot warn"></span><div><strong>Atenção ao caixa</strong><small>Comparação entre saldo disponível e contas previstas para os próximos dias.</small></div></div>
+<div class="alert"><span class="dot warn"></span><div><strong>Estoque parado</strong><small>Identificação de produtos sem movimentação no período definido.</small></div></div>
+<div class="alert"><span class="dot good"></span><div><strong>Produtos com bom giro</strong><small>Destaque para itens com boa saída e margem de lucro.</small></div></div>
+</div>
+<div class="card"><h2>Acesso rápido</h2><div class="quick">
+<button onclick="showTab('vendas')">＋ Registrar venda</button><button onclick="showTab('estoque')">＋ Cadastrar produto</button><button onclick="showTab('financeiro')">＋ Lançar conta</button><button onclick="showTab('fornecedores')">＋ Ver fornecedores</button>
+</div><div class="notice">Os valores estão zerados porque esta versão é um protótipo visual. Nenhum dado financeiro real é salvo ainda.</div></div>
+</div>
+</section>
+<section id="estoque" class="section"><div class="card"><h2>Controle de estoque</h2><p class="muted">Cadastro de código, descrição, marca, custo, preço de venda e quantidade.</p><div class="formgrid"><div><label>Código do produto</label><input placeholder="Ex.: 00125"></div><div><label>Descrição</label><input placeholder="Nome da peça"></div><div><label>Marca</label><input placeholder="Marca"></div><div><label>Quantidade</label><input type="number" placeholder="0"></div><div><label>Custo unitário (R$)</label><input placeholder="0,00"></div><div><label>Preço de venda (R$)</label><input placeholder="0,00"></div></div><button class="action primary" onclick="alert('Protótipo: cadastro ainda não salva dados.')">Cadastrar produto (demonstração)</button></div></section>
+<section id="vendas" class="section"><div class="card"><h2>Registro de vendas</h2><p class="muted">Área prevista para registrar vendas do balcão e WhatsApp, forma de pagamento, itens e baixa automática do estoque.</p><div class="formgrid"><div><label>Canal</label><select><option>Balcão</option><option>WhatsApp</option></select></div><div><label>Forma de pagamento</label><select><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Boleto</option></select></div></div><button class="action primary" onclick="alert('Protótipo: lançamento ainda não salva dados.')">Registrar venda (demonstração)</button></div></section>
+<section id="financeiro" class="section"><div class="card"><h2>Financeiro</h2><p class="muted">Contas a pagar e receber, despesas, fluxo de caixa, parcelas e situação de boletos.</p><table><tr><th>Tipo</th><th>Informação prevista</th><th>Status</th></tr><tr><td>Contas a pagar</td><td>Fornecedor, valor e vencimento</td><td>Em aberto</td></tr><tr><td>Contas a receber</td><td>Cliente, valor e vencimento</td><td>Em aberto</td></tr><tr><td>Boletos</td><td>Beneficiário, código de barras e vencimento</td><td>A conferir</td></tr></table></div></section>
+<section id="fornecedores" class="section"><div class="card"><h2>Fornecedores e acordos</h2><p class="muted">Cadastro de fornecedores, dívidas, negociações, parcelas, promessas, observações e anexos.</p></div></section>
+<section id="relatorios" class="section"><div class="card"><h2>Relatórios gerenciais</h2><p class="muted">Vendas, despesas, lucro estimado, margem, estoque, produtos mais vendidos, itens parados e compromissos futuros.</p></div></section>
+<div class="footer">DETMOTOS • Protótipo de interface • Não inserir dados reais nesta versão</div>
+</main>
+<script>
+document.getElementById('today').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+function showTab(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+</script>
+</body></html>
